@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de Calificaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow">
+      <div class="container-fluid">
+        <a class="navbar-brand fst-italic text-info" href="/profesor/">Colegio Simón Bolívar</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="/profesor/"><i class="fa-solid fa-chalkboard-user"></i> Gestión de Profesores</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/calificaciones/"><i class="fa-solid fa-graduation-cap"></i> Control de Calificaciones</a>
+            </li>
+               <li class="nav-item">
+              <a class="nav-link active" href="/nuevoEstudiante/"><i class="fa-solid fa-chalkboard-user"></i> Gestión de Estudiantes</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="text-center text-uppercase fs-1 text-white bg-primary p-2 rounded shadow">Control de Calificaciones</h1>
+
+        <div class="row text-center my-4">
+            <div class="col">
+                <a href="/nuevanota/" class="btn btn-success">
+                    <i class="fa-solid fa-plus"></i> Registrar Nueva Nota
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive shadow rounded">
+            <table class="table table-white table-striped table-hover table-bordered align-middle mb-0">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Profesor</th>
+                        <th>Materia</th>
+                        <th>Nota</th>
+                        <th>Estado </th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for calificacion in calificaciones %}
+                        <tr class="text-center">
+                            <td>{{ calificacion.estudiante.name }}</td>
+                            <td>{{ calificacion.profesor.name }}</td>
+                            <td>{{ calificacion.get_materia_display }}</td>
+                            <td><strong>{{ calificacion.nota }}</strong></td>
+                            <td>
+                                {% if calificacion.estado == 'PENDIENTE' %}
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                {% elif calificacion.estado == 'APROBADO' %}
+                                    <span class="badge bg-success">Aprobado</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Recuperación</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if calificacion.estado == 'PENDIENTE' %}
+                                   <a href="/aprobarnota/{{ calificacion.id }}/" class="btn btn-outline-primary btn-sm me-1">
+                                        <i class="fa-solid fa-check"></i> Aprobar
+                                   </a>
+                                {% endif %}
+                                <a href="/eliminarnota/{{ calificacion.id }}/" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminarla?');">
+                                    <i class="fa-solid fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center table-light py-4 text-muted">No hay calificaciones registradas.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

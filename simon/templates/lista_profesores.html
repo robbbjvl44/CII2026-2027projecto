@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<div class="container mt-4">
+    <h1>Lista de Profesores</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in profesores %}
+            <tr>
+                <td>{{ p.name }} {{ p.apellido }}</td>
+                <td>
+                    <a href="{% url 'detalle_profesor' p.id %}" class="btn btn-info">Ver Ficha</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'inicio_profesor' %}" class="btn btn-secondary">Volver a Notas</a>
+</div>
+</html>
