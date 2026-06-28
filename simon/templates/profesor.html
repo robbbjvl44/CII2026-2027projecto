@@ -57,6 +57,7 @@
                         <th>Apellido</th>
                         <th>Ver</th>
                         <th>Editar</th>
+                        <th>Eliminar</th>
 
                     </tr>
                 </thead>
@@ -70,6 +71,10 @@
                         </td>
                         <td>
                             <a href="{% url 'editar_profesor' p.id %}" class="btn btn-warning btn-sm" title="Editar"><i class="fa-solid fa-pen"></i> Editar</a>
+                        </td>
+                        <td>
+                        <a href="{% url 'eliminar_profesor' p.id %}" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminarla?');"><i class="fa-solid fa-trash"></i> Eliminar
+                        </a>
                         </td>
                     </tr>
                     {% empty %}

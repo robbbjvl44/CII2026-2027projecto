@@ -71,8 +71,8 @@
                                         <i class="fa-solid fa-check"></i> Aprobar
                                    </a>
                                 {% endif %}
-                                <a href="/eliminarnota/{{ calificacion.id }}/" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminarla?');">
-                                    <i class="fa-solid fa-trash"></i>
+                                <a href="{% url 'eliminar_nota' calificacion.id %}" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminarla?');">
+                                                        <i class="fa-solid fa-trash"></i>
                                 </a>
                             </td>
                         </tr>

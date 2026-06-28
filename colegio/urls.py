@@ -19,7 +19,7 @@ from django.urls import path
 
 from simon.views import inicioProfesor, nuevoProfesor, editarProfesor, detalleProfesor, listaCalificaciones, \
     registrarNota, aprobarNota, eliminarProfesor, eliminarNota, listaProfesores, nuevoEstudiante, detalleEstudiante, \
-    agregarEstudiante, editarEstudiante
+    agregarEstudiante, editarEstudiante, eliminarEstudiante, nuevoRepresentante
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -38,6 +38,8 @@ urlpatterns = [
     path('detalleEstudiante/<int:id>/', detalleEstudiante, name='detalle_estudiante'),
     path('agregarEstudiante/', agregarEstudiante, name='agregar_estudiante'),
     path('editarestudiante/<int:id>/', editarEstudiante, name='editar_estudiante'),
+    path('eliminarestudiante/<int:id>/', eliminarEstudiante, name='eliminar_estudiante'),
+    path('nuevorepresentante/',nuevoRepresentante, name='Nuevo_representante'),
 
 ]
 
